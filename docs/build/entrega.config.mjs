@@ -14,7 +14,7 @@ export const ENTREGA = {
   curso: 'Grado en Ingeniería Informática · Curso 2026–2027',
   centro: 'Escuela Politécnica Superior de Córdoba · Universidad de Córdoba',
 
-  grupo: '3008',
+  grupo: '308',
   integrantes: [
     { nombre: 'Daniel Bello Cañete', usuario: 'i52becad' },
     { nombre: 'Alejandro Ligero González', usuario: 'b42ligoa' },
