@@ -1,0 +1,19 @@
+{
+  "name": "sg-cict-docs",
+  "private": true,
+  "type": "module",
+  "description": "Generador de los manuales (Manual Técnico y Manual de Usuario) de SG-CICT",
+  "scripts": {
+    "capturas": "node capturas.mjs",
+    "diagramas": "node diagramas.mjs",
+    "pruebas": "node pruebas.mjs",
+    "tecnico": "node manual-tecnico.mjs",
+    "usuario": "node manual-usuario.mjs",
+    "docs": "node pruebas.mjs && node diagramas.mjs && node manual-tecnico.mjs && node manual-usuario.mjs",
+    "todo": "node capturas.mjs && npm run docs"
+  },
+  "dependencies": {
+    "mermaid": "^13.0.0",
+    "puppeteer-core": "^26.3.0"
+  }
+}

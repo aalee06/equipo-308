@@ -1,0 +1,358 @@
+{
+ "01-login": [
+  [
+   1,
+   "Correo electrónico de tu cuenta"
+  ],
+  [
+   2,
+   "Contraseña"
+  ],
+  [
+   3,
+   "Botón «Entrar»"
+  ],
+  [
+   4,
+   "Enlace para solicitar acceso si aún no tienes cuenta"
+  ],
+  [
+   5,
+   "Atajos de las cuentas de demostración (solo en el entorno de pruebas)"
+  ]
+ ],
+ "02-registro-institucional": [
+  [
+   1,
+   "Tipo de acceso: institucional (UCO) o de empresa"
+  ],
+  [
+   2,
+   "Datos personales"
+  ],
+  [
+   3,
+   "Correo @uco.es (obligatorio en el acceso institucional)"
+  ],
+  [
+   4,
+   "Contraseña: mínimo 8 caracteres con letras y números"
+  ],
+  [
+   5,
+   "Departamento al que perteneces"
+  ],
+  [
+   6,
+   "Envía la solicitud al administrador"
+  ]
+ ],
+ "03-registro-empresa": [
+  [
+   1,
+   "Acceso de empresa seleccionado"
+  ],
+  [
+   2,
+   "Nombre de la empresa o institución"
+  ],
+  [
+   3,
+   "CIF o identificación fiscal"
+  ],
+  [
+   4,
+   "Empresa o institución externa"
+  ],
+  [
+   5,
+   "Envía la solicitud"
+  ]
+ ],
+ "04-registro-errores": [
+  [
+   1,
+   "Aviso general: revisa los campos marcados"
+  ],
+  [
+   2,
+   "Campo con error (correo no institucional)"
+  ],
+  [
+   3,
+   "Campo con error (contraseña débil)"
+  ]
+ ],
+ "05-catalogo": [
+  [
+   1,
+   "Buscador por nombre, tipo o laboratorio"
+  ],
+  [
+   2,
+   "Filtro por laboratorio o zona"
+  ],
+  [
+   3,
+   "Mostrar solo equipos disponibles"
+  ],
+  [
+   4,
+   "Número de equipos y tiempo de respuesta"
+  ],
+  [
+   5,
+   "Tarjeta de equipo: pulsa para ver su ficha"
+  ],
+  [
+   6,
+   "Disponibilidad en tiempo real"
+  ]
+ ],
+ "06-catalogo-filtrado": [
+  [
+   1,
+   "Texto buscado"
+  ],
+  [
+   2,
+   "Resultados que cumplen el filtro"
+  ],
+  [
+   3,
+   "Equipos encontrados"
+  ]
+ ],
+ "07-equipo-detalle": [
+  [
+   1,
+   "Disponibilidad actual del equipo"
+  ],
+  [
+   2,
+   "Características: tipo y supervisión"
+  ],
+  [
+   3,
+   "Panel de reserva"
+  ],
+  [
+   4,
+   "Inicio de la franja (mínimo 7 días desde hoy)"
+  ],
+  [
+   5,
+   "Solicitar técnico (solo en equipos supervisados)"
+  ],
+  [
+   6,
+   "Confirmar la reserva"
+  ]
+ ],
+ "08-equipo-zona-bloqueada": [
+  [
+   1,
+   "Motivo del bloqueo: avería en la zona"
+  ],
+  [
+   2,
+   "Reserva desactivada mientras dure el bloqueo"
+  ]
+ ],
+ "09-reserva-no-concedida": [
+  [
+   1,
+   "Motivo por el que no se concede y sugerencia"
+  ],
+  [
+   2,
+   "Elige otra franja"
+  ],
+  [
+   3,
+   "Vuelve a intentar la reserva"
+  ]
+ ],
+ "12-reserva-formulario": [
+  [
+   1,
+   "Inicio de la franja"
+  ],
+  [
+   2,
+   "Fin de la franja"
+  ],
+  [
+   3,
+   "Marca esta casilla para pedir un técnico"
+  ],
+  [
+   4,
+   "Confirmar reserva"
+  ]
+ ],
+ "13-mis-reservas": [
+  [
+   1,
+   "Ir al catálogo para reservar otro equipo"
+  ],
+  [
+   2,
+   "Indica que se ha solicitado técnico"
+  ],
+  [
+   3,
+   "Estado de la reserva"
+  ],
+  [
+   4,
+   "Cancelar (solo con 7 días o más de antelación)"
+  ]
+ ],
+ "15-tecnico-equipo": [
+  [
+   1,
+   "Cambio de estado del equipo"
+  ],
+  [
+   2,
+   "Disponible, en mantenimiento o averiado"
+  ],
+  [
+   3,
+   "Registrar un parte de avería"
+  ],
+  [
+   4,
+   "Registro de revisiones periódicas"
+  ],
+  [
+   5,
+   "Historial de revisiones"
+  ]
+ ],
+ "16-supervision": [
+  [
+   1,
+   "Reservas con solicitud de técnico"
+  ],
+  [
+   2,
+   "Asignarte la supervisión"
+  ]
+ ],
+ "17-averias": [
+  [
+   1,
+   "Equipo averiado"
+  ],
+  [
+   2,
+   "Zona cuyas reservas se bloquean"
+  ],
+  [
+   3,
+   "Descripción de la avería"
+  ],
+  [
+   4,
+   "Registrar parte y bloquear la zona"
+  ],
+  [
+   5,
+   "Partes abiertos y resueltos"
+  ],
+  [
+   6,
+   "Marcar como resuelta"
+  ]
+ ],
+ "20-admin-solicitudes": [
+  [
+   1,
+   "Tipo de acceso solicitado"
+  ],
+  [
+   2,
+   "Aprobar: activa la cuenta"
+  ],
+  [
+   3,
+   "Rechazar con motivo"
+  ]
+ ],
+ "21-admin-usuarios": [
+  [
+   1,
+   "Rol del usuario"
+  ],
+  [
+   2,
+   "Departamento o empresa (solo investigadores)"
+  ],
+  [
+   3,
+   "Guardar el cambio"
+  ]
+ ],
+ "22-admin-equipos": [
+  [
+   1,
+   "Crear una zona"
+  ],
+  [
+   2,
+   "Dar de alta un equipo"
+  ],
+  [
+   3,
+   "Editar el equipo"
+  ],
+  [
+   4,
+   "Retirar del catálogo"
+  ]
+ ],
+ "25-informe-uso": [
+  [
+   1,
+   "Mes del informe (cerrado)"
+  ],
+  [
+   2,
+   "Departamento o cliente"
+  ],
+  [
+   3,
+   "Generar el informe"
+  ],
+  [
+   4,
+   "Equipos utilizados, reservas y horas"
+  ]
+ ],
+ "26-informe-actividad": [
+  [
+   1,
+   "Indicadores del mes"
+  ],
+  [
+   2,
+   "Uso por equipo y por cliente"
+  ]
+ ],
+ "28-facturas": [
+  [
+   1,
+   "Emitir las facturas del mes"
+  ],
+  [
+   2,
+   "Factura: número, cliente y total"
+  ],
+  [
+   3,
+   "Cargos que componen la factura"
+  ]
+ ]
+}

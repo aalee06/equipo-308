@@ -1,0 +1,119 @@
+▶ Acceso y roles (RF-01, RF-02, RNF-02, HU-24)
+  ✔ login correcto devuelve token y permisos, sin hash de contraseña (77.4027ms)
+  ✔ credenciales incorrectas → 401 con mensaje genérico (70.3376ms)
+  ✔ sin token → 401; con rol sin permiso → 403 (5.1542ms)
+  ✔ el rol «usuario CICT» solo puede consultar el catálogo (Q11) (3.1942ms)
+  ✔ registro: validación, duplicado y aprobación por el administrador (290.0281ms)
+  ✔ el administrador no puede cambiarse su propio rol y exige cliente para investigadores (3.8649ms)
+✔ Acceso y roles (RF-01, RF-02, RNF-02, HU-24) (1035.6079ms)
+▶ Catálogo (RF-03, RF-04, RNF-01)
+  ✔ muestra ubicación y disponibilidad; zona bloqueada no aparece disponible (1.6296ms)
+  ✔ búsqueda tolerante a tildes y filtro de solo disponibles (2.0526ms)
+  ✔ RNF-01: la búsqueda responde en menos de 2 s con un catálogo de 2000 equipos (31.4669ms)
+✔ Catálogo (RF-03, RF-04, RNF-01) (35.3699ms)
+▶ Reservas (RF-04..RF-07, CU-06..CU-10)
+  ✔ nominal: reserva confirmada con 10 días de antelación y notificación (RF-17) (6.4067ms)
+  ✔ límite: 6 días 23 h de antelación se rechaza; exactamente 7 días se admite (2.3842ms)
+  ✔ solapamiento entre usuarios del mismo tipo → franja no disponible (2.2589ms)
+  ✔ CU-09: el externo pierde ante un UCO, queda «no concedida» y puede elegir otra franja (6.3428ms)
+  ✔ CU-07 (diagrama 6.1): una solicitud UCO desplaza a una reserva externa ya confirmada (3.3676ms)
+  ✔ supervisión (CU-08): solo se puede solicitar técnico si el equipo lo requiere (6.781ms)
+  ✔ cancelación (CU-10): ≥ 7 días permitida; < 7 días prohibida incluso a un usuario UCO (5.5218ms)
+  ✔ excepción: datos incompletos o franja invertida → 422; equipo inexistente → 404 (2.9797ms)
+  ✔ concurrencia: dos solicitudes simultáneas a la misma franja → solo una se confirma (3.3421ms)
+✔ Reservas (RF-04..RF-07, CU-06..CU-10) (39.6875ms)
+▶ Averías (RF-08..RF-12, CU-12..CU-17)
+  ✔ ciclo completo: parte → zona bloqueada → reserva rechazada → resolución → correo y reapertura (18.8009ms)
+  ✔ estado en mantenimiento exige periodo (HU-14); datos del parte obligatorios (CU-14 3a) (7.3282ms)
+  ✔ revisiones periódicas: registro e historial por equipo (CU-13) (3.0837ms)
+✔ Averías (RF-08..RF-12, CU-12..CU-17) (29.3367ms)
+▶ Catálogo: gestión por el administrador (CU-04)
+  ✔ alta, edición y retirada; no se retira un equipo con reservas pendientes (6.4523ms)
+✔ Catálogo: gestión por el administrador (CU-04) (6.5105ms)
+▶ Facturación (RF-13, RF-14, CU-18..CU-20)
+  ✔ excepción: el mes en curso no ha finalizado → 409 en informes y facturas (3.5523ms)
+  ✔ nominal: informe de uso por cliente y de actividad del mes cerrado (7.0615ms)
+  ✔ límite: mes sin uso → informe vacío; mes inválido → 422 (3.6635ms)
+  ✔ emisión: una factura por cliente con sus cargos; no se factura dos veces (6.2944ms)
+✔ Facturación (RF-13, RF-14, CU-18..CU-20) (20.7164ms)
+▶ Franja
+  ✔ nominal: detecta solapamiento entre franjas que se pisan (0.7665ms)
+  ✔ límite: franjas contiguas no se solapan (0.1197ms)
+  ✔ excepción: fin anterior o igual al inicio, o fechas no válidas (0.7653ms)
+✔ Franja (2.7905ms)
+▶ Reserva: antelación de 7 días (RF-04, RF-07)
+  ✔ nominal: con 10 días cumple antelación y es cancelable (0.2864ms)
+  ✔ límite: exactamente 7 días se admite; 1 ms menos, no (0.1353ms)
+  ✔ excepción: una reserva ya cancelada no es cancelable (0.1368ms)
+✔ Reserva: antelación de 7 días (RF-04, RF-07) (0.7095ms)
+▶ Prioridad UCO > externo (RF-06)
+  ✔ nominal: UCO tiene prioridad sobre externo (0.2208ms)
+  ✔ límite: mismo tipo de usuario no tiene prioridad (0.1365ms)
+  ✔ excepción: Usuario e Investigador son abstractas (0.1662ms)
+  ✔ la fábrica construye la subclase según el rol (0.322ms)
+✔ Prioridad UCO > externo (RF-06) (1.0332ms)
+▶ Equipo y Zona (RF-08, RF-11)
+  ✔ nominal: equipo disponible en zona libre (0.3059ms)
+  ✔ zona bloqueada impide reservar y el catálogo no lo muestra disponible (0.1768ms)
+  ✔ límite: mantenimiento solo bloquea las franjas que solapan su periodo (día final inclusive) (1.0181ms)
+  ✔ excepción: en mantenimiento exige periodo válido (0.1604ms)
+  ✔ un parte resuelto no puede resolverse de nuevo (0.1676ms)
+✔ Equipo y Zona (RF-08, RF-11) (1.9937ms)
+▶ Facturación (RF-13)
+  ✔ nominal: cargo = horas × tarifa y la factura suma sus cargos (0.23ms)
+  ✔ límite: factura sin cargos suma 0 y el redondeo es a céntimos (0.0981ms)
+  ✔ excepción: Informe es abstracta y mesFinalizado distingue meses abiertos (0.0923ms)
+✔ Facturación (RF-13) (0.5116ms)
+▶ SolicitudRegistro (RF-01, RF-02)
+  ✔ nominal: aprobar crea un usuario UCO activo (0.1886ms)
+  ✔ límite: el acceso institucional exige correo del dominio UCO (0.103ms)
+  ✔ excepción: no se puede resolver dos veces; contraseña débil rechazada (0.1969ms)
+✔ SolicitudRegistro (RF-01, RF-02) (0.5766ms)
+ℹ tests 47
+ℹ suites 12
+ℹ pass 47
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1634.1816
+ℹ start of coverage report
+ℹ ---------------------------------------------------------------------------------------------------------------------------------------
+ℹ file                       | line % | branch % | funcs % | uncovered lines
+ℹ ---------------------------------------------------------------------------------------------------------------------------------------
+ℹ backend                    |        |          |         | 
+ℹ  src                       |        |          |         | 
+ℹ   app.js                   |  82.35 |    60.00 |   66.67 | 30 40-47
+ℹ   config.js                |  92.86 |    33.33 |  100.00 | 7-8
+ℹ   domain                   |        |          |         | 
+ℹ    averia.js               |  91.84 |   100.00 |   66.67 | 14-15 17-18
+ℹ    enums.js                | 100.00 |   100.00 |  100.00 | 
+ℹ    equipo.js               |  98.08 |    93.48 |   92.31 | 93-94
+ℹ    facturacion.js          |  96.95 |    88.57 |   92.86 | 13-14 73-74
+ℹ    franja.js               | 100.00 |   100.00 |  100.00 | 
+ℹ    reserva.js              |  97.75 |    94.44 |   91.67 | 50-51
+ℹ    solicitudRegistro.js    |  93.94 |    90.00 |   90.00 | 41-46
+ℹ    usuario.js              |  98.72 |    81.48 |   93.33 | 116-117
+ℹ   errors.js                | 100.00 |   100.00 |  100.00 | 
+ℹ   middleware               |        |          |         | 
+ℹ    auth.js                 |  93.33 |    88.89 |  100.00 | 16-17
+ℹ   routes.js                |  90.80 |    86.67 |   78.05 | 19-25 51-52 61 72 87 97 114 159
+ℹ   services                 |        |          |         | 
+ℹ    bitacora.js             | 100.00 |   100.00 |  100.00 | 
+ℹ    catalogoService.js      |  95.74 |    71.11 |   78.26 | 17-20 138-139
+ℹ    cict.js                 |  92.73 |   100.00 |   92.31 | 46-49
+ℹ    facturacionService.js   | 100.00 |    87.27 |  100.00 | 
+ℹ    mantenimientoService.js |  93.28 |    86.00 |   94.12 | 55-61 223-231
+ℹ    reservasService.js      |  98.60 |    86.49 |   96.77 | 75-76 213-214
+ℹ    servicioCorreo.js       |  86.67 |    83.33 |  100.00 | 23-28
+ℹ    usuariosService.js      |  84.49 |    63.16 |   94.12 | 36-37 48-50 52-54 108 133-139 170 172-180 184-186
+ℹ   store                    |        |          |         | 
+ℹ    memoryStore.js          |  97.22 |    94.44 |   92.86 | 70-71
+ℹ    pgStore.js              |  41.28 |   100.00 |    4.55 | 17-19 27-28 31-45 48-55 58-64 67-69 72-73 76-81 84-92 95-97 101-104 107-108
+ℹ    seed.js                 | 100.00 |   100.00 |  100.00 | 
+ℹ   util.js                  | 100.00 |    87.50 |  100.00 | 
+ℹ   validacion.js            |  95.74 |    77.05 |  100.00 | 39-41 69
+ℹ ---------------------------------------------------------------------------------------------------------------------------------------
+ℹ all files                  |  92.63 |    84.64 |   85.76 | 
+ℹ ---------------------------------------------------------------------------------------------------------------------------------------
+ℹ end of coverage report
