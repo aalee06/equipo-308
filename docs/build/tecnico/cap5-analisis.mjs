@@ -1,4 +1,11 @@
+import { existsSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { esc, pend, svg } from '../lib.mjs';
+
+const IMG = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'img');
+const captura = (f, hueco) => existsSync(path.join(IMG, f)) ? `<img src="${pathToFileURL(path.join(IMG, f)).href}" alt="Captura de YouTrack">` : hueco;
 import { HU, YT_BASE } from '../datos/hu.mjs';
 import { CU, ACTORES } from '../datos/cu.mjs';
 import { RF } from '../datos/requisitos.mjs';
@@ -21,8 +28,11 @@ export default (d) => {
   A.push(d.h2('ana-hu', 'Historias de usuario'));
   A.push(d.h3('ana-hu-plantilla', 'Plantilla y criterios de aceptación'));
   A.push(`<p>Cada historia sigue la plantilla ágil <i>«Como [rol], quiero [objetivo], para [beneficio]»</i> [15] y se acompaña de criterios de aceptación verificables en formato <i>Dado / Cuando / Entonces</i>, derivados de los criterios de validación registrados en la tarjeta de YouTrack. Cada tarjeta incluye, además, prioridad, responsable y el sprint. El backlog completo (HU-01 a HU-26) está publicado en el tablero del proyecto: ${d.ref('tab-yt')} (${d.ref('plan')}) y <a href="${YT_BASE}">${YT_BASE}</a>.</p>`);
-  A.push(`<p>La ${d.ref('fig-yt')} reserva el espacio para la captura legible del tablero YouTrack exigida en las instrucciones de entrega; la información equivalente en forma de tabla se encuentra en la ${d.ref('tab-yt')}.</p>`);
-  A.push(d.figura('fig-yt', 'Captura del tablero YouTrack «Proyecto CICT» con las 26 historias de usuario del Sprint 1.', `<div style="border:1.5px dashed #b58900;background:#fffbe0;padding:36pt 10pt;text-align:center">${pend('Insertar aquí una captura legible del tablero YouTrack (vista de tablero o de lista) — exportar desde ' + 'YouTrack y guardar como docs/build/img/youtrack.png')}</div>`, { ancho: 90 }));
+  A.push(`<p>La ${d.ref('fig-yt')}, la ${d.ref('fig-yt3')} y la ${d.ref('fig-yt5')} recogen las capturas del tablero YouTrack exigidas en las instrucciones de entrega; la información equivalente en forma de tabla se encuentra en la ${d.ref('tab-yt')}.</p>`);
+  const hueco = (t) => `<div style="border:1.5px dashed #b58900;background:#fffbe0;padding:36pt 10pt;text-align:center">${pend(t)}</div>`;
+  A.push(d.figura('fig-yt', 'Captura del tablero YouTrack «Proyecto CICT», Sprint 1 (16–22 nov 2026), con las 26 historias de usuario.', captura('youtrack-sprint1.png', hueco('Insertar captura del tablero del Sprint 1 como docs/build/img/youtrack-sprint1.png')), { ancho: 92 }));
+  A.push(d.figura('fig-yt3', 'Captura del tablero YouTrack «Proyecto CICT», Sprint 3 (30 nov – 6 dic 2026), con las tareas de backend, base de datos y frontend.', captura('youtrack-sprint3.png', hueco('Insertar captura del tablero del Sprint 3 como docs/build/img/youtrack-sprint3.png')), { ancho: 92 }));
+  A.push(d.figura('fig-yt5', 'Captura del tablero YouTrack «Proyecto CICT», Sprint 5 (14–20 dic 2026), con las tareas de implementación, pruebas y documentación.', captura('youtrack-sprint5.png', hueco('Insertar captura del tablero del Sprint 5 como docs/build/img/youtrack-sprint5.png')), { ancho: 92 }));
 
   A.push(d.h3('ana-hu-fichas', 'Fichas de las historias de usuario'));
   A.push(`<p>A continuación se presentan las 26 historias con sus criterios de aceptación y su trazabilidad a requisitos funcionales y casos de uso. El estado de implementación se detalla en la ${d.ref('imp-hu')}.</p>`);
