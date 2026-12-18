@@ -25,16 +25,13 @@ export default (d, E) => {
   ], { anchos: ['38%', '62%'] }));
 
   A.push(d.h2('plan-sprints', 'Sprints, Product Owner y Scrum Master'));
-  A.push(`<p>El trabajo se ha organizado en dos sprints. En YouTrack las 26 historias figuran asignadas al «Sprint 1» (tablero de requisitos y diseño); la implementación y la documentación final se ejecutan en el segundo sprint. La ${d.ref('tab-sprints')} indica el objetivo, las fechas y los responsables de cada uno.</p>`);
-  A.push(d.tabla('tab-sprints', 'Sprints del proyecto y roles Scrum.', ['Sprint', 'Objetivo', 'Fechas', 'Product Owner', 'Scrum Master', 'Resultado'], E.sprints.map((s, i) => [
-    `Sprint ${s.n}`, s.nombre, `${s.inicio} – ${s.fin}`, v(s.po), v(s.sm),
-    i === 0
-      ? 'Backlog de 26 HU, 20 casos de uso, matrices de trazabilidad (RF↔CU, CU↔clases), diagrama de clases y 4 diagramas de secuencia (Entregables 2, 3 y 4).'
-      : 'Backend y frontend, esquema PostgreSQL y conexión a Supabase, 47 pruebas automáticas, Manual Técnico, Manual de Usuario y guion del vídeo.',
-  ]), { anchos: ['9%', '19%', '15%', '12%', '12%', '33%'] }));
+  A.push(`<p>El proyecto sigue el calendario de cinco sprints semanales de la asignatura (del 16 de noviembre al 20 de diciembre de 2026, con entrega de la documentación el 21 de diciembre). En YouTrack se han definido los cinco sprints con esas fechas. Las 26 historias figuran en el «Sprint 1»: se crearon entre el 6 y el 13 de octubre y se resolvieron el 10 de noviembre, es decir, el trabajo de análisis es anterior al inicio formal del primer sprint. La implementación consta en el Sprint 3 (esquema aplicado en Supabase el 1 de diciembre) y las pruebas finales, los manuales y la publicación en el Sprint 5. Los sprints 2 y 4 no tienen tarjetas registradas. La ${d.ref('tab-sprints')} indica el objetivo, las fechas, los responsables y el resultado documentado de cada sprint.</p>`);
+  A.push(d.tabla('tab-sprints', 'Sprints del proyecto y roles Scrum.', ['Sprint', 'Objetivo', 'Fechas', 'Product Owner', 'Scrum Master', 'Resultado'], E.sprints.map((s) => [
+    `Sprint ${s.n}`, s.nombre, `${s.inicio} – ${s.fin}`, v(s.po), v(s.sm), s.resultado,
+  ]), { anchos: ['8%', '17%', '14%', '11%', '11%', '39%'] }));
 
   A.push(d.h2('plan-crono', 'Cronograma temporal'));
-  A.push(`<p>La ${d.ref('fig-gantt')} muestra el cronograma con las fechas reales del tablero: las historias se crearon entre el 6 y el 13 de octubre de 2026 y el Sprint 1 se cerró en YouTrack el 10 de noviembre de 2026, fecha del Entregable 4 (diseño del sistema). El segundo sprint abarca del 1 al 19 de diciembre de 2026 (implementación, pruebas y documentación); sus hitos documentados son la aplicación del esquema y la conexión a Supabase (1 de diciembre) y la elaboración de los manuales y capturas (17 de diciembre).</p>`);
+  A.push(`<p>La ${d.ref('fig-gantt')} muestra el cronograma con las fechas reales del tablero: las historias se crearon entre el 6 y el 13 de octubre de 2026 y se resolvieron el 10 de noviembre de 2026, fecha del Entregable 4 (diseño del sistema). Los hitos documentados son la creación del repositorio (24 de noviembre), la aplicación del esquema y la conexión a Supabase (1 de diciembre) y la elaboración de los manuales y capturas (17 de diciembre).</p>`);
   A.push(d.figura('fig-gantt', 'Cronograma del proyecto (fechas reales de YouTrack y del repositorio).', svg('gantt'), { ancho: 92 }));
 
   A.push(d.h2('plan-seguimiento', 'Seguimiento: reparto de carga y evolución'));
@@ -45,7 +42,7 @@ export default (d, E) => {
   A.push(d.tabla('tab-yt', 'Exportación del tablero YouTrack: prioridad, responsable y estado.', ['HU', 'Tarjeta', 'Título', 'Prioridad', 'Responsable', 'Estado'],
     HU.map((h) => [h.hu, `<a href="${YT_BASE}/issue/${h.pc}">${h.pc}</a>`, h.t, h.prio, h.resp, 'Hecho']), { anchos: ['8%', '9%', '47%', '11%', '14%', '11%'], compacta: true }));
   A.push(`<div class="caja"><b class="t">Limitaciones del seguimiento (auditoría del proceso)</b>
-    Los datos exportados de YouTrack no incluyen estimaciones («ideal days» sin estimar) y las 26 tarjetas se resolvieron en un mismo minuto el 10 de noviembre de 2026 (18:25–18:26), por lo que <b>no es posible calcular una velocidad ni un <i>burndown</i> fiables</b> a partir de ese histórico. Por este motivo el seguimiento se presenta mediante reparto de carga, prioridades y cronograma. Como mejora para futuros proyectos se recomienda estimar cada historia, resolver las tarjetas conforme se completan y registrar el sprint de implementación en el tablero. ${pend('El equipo puede insertar aquí las capturas de velocidad y burndown de YouTrack si las genera tras registrar el Sprint 2')}.
+    Los datos exportados de YouTrack no incluyen estimaciones («ideal days» sin estimar) y las 26 tarjetas se resolvieron en un mismo minuto el 10 de noviembre de 2026 (18:25–18:26), por lo que <b>no es posible calcular una velocidad ni un <i>burndown</i> fiables</b> a partir de ese histórico. Por este motivo el seguimiento se presenta mediante reparto de carga, prioridades y cronograma. Como mejora para futuros proyectos se recomienda estimar cada historia, resolver las tarjetas conforme se completan y registrar el trabajo en el tablero semana a semana, también en los sprints 2 y 4, que quedaron sin tarjetas. Las tareas del Sprint 3 y del Sprint 5 (PC-27 a PC-33) se dieron de alta en YouTrack el 18 de diciembre de 2026, de modo que su fecha de creación en el tablero es posterior al trabajo; la fecha del trabajo es la que consta en el repositorio y en Supabase.
   </div>`);
 
   A.push(d.h2('plan-riesgos', 'Gestión de riesgos'));

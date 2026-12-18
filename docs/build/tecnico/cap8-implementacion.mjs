@@ -10,9 +10,9 @@ export default (d, E) => {
   A.push(`<p>Este capítulo describe cómo se ha construido SG-CICT: qué historias se implementaron y en qué orden, las decisiones técnicas de arquitectura, persistencia, gestión de errores, interfaz y seguridad, el entorno de desarrollo y la organización del repositorio.</p>`);
 
   A.push(d.h2('imp-hu', 'Historias de usuario seleccionadas y priorizadas por sprint'));
-  A.push(`<p>El Sprint 1 produjo el backlog y el diseño; en el Sprint 2 se implementaron las 26 historias aplicando el orden de prioridad de YouTrack: primero las <b>críticas</b> (reserva sin solapamientos, bloqueo por avería y protección de datos), después las mayores, las normales y las menores. Dentro de cada prioridad se respetó la dependencia entre casos de uso (por ejemplo, CU-01 antes que CU-02, y CU-14 antes que CU-16). La ${d.ref('tab-orden')} muestra el orden aplicado y el resultado.</p>`);
+  A.push(`<p>El Sprint 1 recoge el backlog y el diseño; entre los sprints 3 y 5 se implementaron las 26 historias aplicando el orden de prioridad de YouTrack: primero las <b>críticas</b> (reserva sin solapamientos, bloqueo por avería y protección de datos), después las mayores, las normales y las menores. Dentro de cada prioridad se respetó la dependencia entre casos de uso (por ejemplo, CU-01 antes que CU-02, y CU-14 antes que CU-16). La ${d.ref('tab-orden')} muestra el orden aplicado y el resultado.</p>`);
   const ord = [...HU].sort((a, b) => ORDEN[a.prio] - ORDEN[b.prio] || a.hu.localeCompare(b.hu));
-  A.push(d.tabla('tab-orden', 'Orden de implementación por prioridad en el Sprint 2 y estado de cada historia.', ['Orden', 'HU', 'Título', 'Prioridad', 'Resp.', 'CU', 'Estado de implementación'],
+  A.push(d.tabla('tab-orden', 'Orden de implementación por prioridad y estado de cada historia.', ['Orden', 'HU', 'Título', 'Prioridad', 'Resp.', 'CU', 'Estado de implementación'],
     ord.map((h, i) => [i + 1, h.hu, esc(h.t), h.prio, h.resp, (HU_CU[h.hu] ?? []).join(', ') || '—', esc(h.impl)]), { anchos: ['6%', '8%', '30%', '9%', '10%', '9%', '28%'], compacta: true }));
 
   A.push(d.h2('imp-decisiones', 'Decisiones técnicas de diseño'));

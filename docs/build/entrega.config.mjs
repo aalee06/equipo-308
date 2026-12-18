@@ -27,8 +27,18 @@ export const ENTREGA = {
   video: null, // URL del vídeo tutorial (YouTube oculto, OneDrive UCO o Google Drive)
 
   // Roles Scrum por sprint (Product Owner / Scrum Master). null = pendiente de indicar.
+  // Calendario oficial de la asignatura: 5 sprints semanales (entrega de la documentación: 21 dic).
+  // `resultado`: solo lo que consta en YouTrack, GitHub o Supabase.
   sprints: [
-    { n: 1, nombre: 'Análisis, especificación y diseño', inicio: '6 oct 2026', fin: '10 nov 2026', po: null, sm: null },
-    { n: 2, nombre: 'Implementación, pruebas y documentación', inicio: '1 dic 2026', fin: '19 dic 2026', po: null, sm: null },
+    { n: 1, nombre: 'Análisis y especificación', inicio: '16 nov 2026', fin: '22 nov 2026', po: null, sm: null,
+      resultado: 'Backlog de 26 HU (PC-1 a PC-26, creadas el 6–13 oct y resueltas el 10 nov), casos de uso, matrices de trazabilidad y diseño (Entregables 2, 3 y 4).' },
+    { n: 2, nombre: 'Sin tarjetas registradas', inicio: '23 nov 2026', fin: '29 nov 2026', po: null, sm: null,
+      resultado: 'Sin tarjetas registradas en YouTrack. El repositorio se creó el 24 nov.' },
+    { n: 3, nombre: 'Implementación: backend, base de datos y frontend', inicio: '30 nov 2026', fin: '6 dic 2026', po: null, sm: null,
+      resultado: 'API REST y dominio (PC-27), esquema PostgreSQL aplicado en Supabase el 1 dic (PC-28) y frontend por roles (PC-29).' },
+    { n: 4, nombre: 'Sin tarjetas registradas', inicio: '7 dic 2026', fin: '13 dic 2026', po: null, sm: null,
+      resultado: 'Sin tarjetas registradas en YouTrack.' },
+    { n: 5, nombre: 'Pruebas, documentación y entrega', inicio: '14 dic 2026', fin: '20 dic 2026', po: null, sm: null,
+      resultado: '47 pruebas automáticas (PC-30), Manual Técnico (PC-31), Manual de Usuario (PC-32), publicación en GitHub y guion del vídeo (PC-33, grabación pendiente).' },
   ],
 };

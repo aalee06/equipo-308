@@ -513,7 +513,7 @@ const arquitectura = () => {
 
 // Cronograma (SVG propio): solo fechas verificables (YouTrack, fecha del Entregable 4 y del repositorio)
 const gantt = () => {
-  const W = 920, H = 330, x0 = 215, x1 = 895, y0 = 56;
+  const W = 920, H = 320, x0 = 215, x1 = 895, y0 = 56;
   const ini = new Date('2026-10-01'), fin = new Date('2027-01-12');
   const X = (f) => x0 + ((new Date(f) - ini) / (fin - ini)) * (x1 - x0);
   const o = [];
@@ -525,17 +525,13 @@ const gantt = () => {
     o.push(`<rect x="${X(a)}" y="${y}" width="${Math.max(X(b) - X(a), 4)}" height="22" rx="3" fill="${color}" stroke="#333" stroke-width=".8"/>`);
     if (txt) o.push(`<text x="${X(b) + 6}" y="${y + 15}" font-size="11">${txt}</text>`);
   };
-  o.push(`<rect x="10" y="${y0}" width="${W - 20}" height="124" fill="#f4e6ea" opacity=".6"/><text x="16" y="${y0 + 16}" font-size="12.5" font-weight="bold">Sprint 1 · Análisis, especificación y diseño</text>`);
-  fila(y0 + 24, 'Sprint 1', '2026-10-06', '2026-11-10', '#9a2a50', '6 oct – 10 nov', true);
-  fila(y0 + 56, 'Backlog de 26 HU (YouTrack)', '2026-10-06', '2026-10-14', '#d9b3c0', 'creadas 6–13 oct');
-  fila(y0 + 88, 'HU, casos de uso y diseño', '2026-10-13', '2026-11-10', '#d9b3c0', 'Entregables 2, 3 y 4');
-  const y2 = y0 + 134;
-  o.push(`<rect x="10" y="${y2}" width="${W - 20}" height="124" fill="#dff3ef" opacity=".7"/><text x="16" y="${y2 + 16}" font-size="12.5" font-weight="bold">Sprint 2 · Implementación, pruebas y documentación</text>`);
-  fila(y2 + 24, 'Sprint 2', '2026-12-01', '2026-12-19', '#0f766e', '1 – 19 dic', true);
-  o.push(`<text x="${x0 - 10}" y="${y2 + 78}" text-anchor="end" font-size="12">Hitos del sprint</text><circle cx="${X('2026-12-01')}" cy="${y2 + 73}" r="6" fill="#0f766e"/><text x="${X('2026-12-01') + 10}" y="${y2 + 94}" font-size="11">1 dic: esquema aplicado y conexión a Supabase</text><circle cx="${X('2026-12-17')}" cy="${y2 + 73}" r="6" fill="#0f766e"/><text x="${X('2026-12-17') - 10}" y="${y2 + 112}" text-anchor="end" font-size="11">17 dic: manuales y capturas</text>`);
-  // hitos
-  o.push(`<path d="M${X('2026-11-10')} ${y0 - 12}v${H - y0 - 20}" stroke="#7a1f3d" stroke-width="1.5"/><text x="${X('2026-11-10') - 4}" y="${H - 14}" text-anchor="end" font-size="11" fill="#7a1f3d">10 nov · cierre del Sprint 1</text>`);
-  o.push(`<path d="M${X('2026-12-17')} ${y0 - 12}v${H - y0 - 20}" stroke="#b42318" stroke-width="1.5" stroke-dasharray="5 3"/><text x="${X('2026-12-17') + 4}" y="${H - 14}" font-size="11" fill="#b42318">17 dic · redacción</text>`);
+  const SP = [['Sprint 1', '2026-11-16', '2026-11-22', '16–22 nov', '26 HU (PC-1…26)', '#9a2a50'], ['Sprint 2', '2026-11-23', '2026-11-29', '23–29 nov', 'sin tarjetas', '#bbbbbb'], ['Sprint 3', '2026-11-30', '2026-12-06', '30 nov–6 dic', 'backend, BD, frontend', '#0f766e'], ['Sprint 4', '2026-12-07', '2026-12-13', '7–13 dic', 'sin tarjetas', '#bbbbbb'], ['Sprint 5', '2026-12-14', '2026-12-20', '14–20 dic', 'pruebas, manuales, entrega', '#0f766e']];
+  o.push(`<rect x="10" y="${y0}" width="${W - 20}" height="22" fill="#f4e6ea" opacity=".6"/><text x="16" y="${y0 + 15}" font-size="12.5" font-weight="bold">Backlog previo (YouTrack)</text>`);
+  fila(y0 + 28, 'Backlog de 26 HU', '2026-10-06', '2026-11-10', '#d9b3c0', 'creadas 6–13 oct · resueltas 10 nov');
+  SP.forEach(([n, a, b, f, t, c], i) => { fila(y0 + 64 + i * 34, n, a, b, c, '', true); o.push(`<text x="${X(a) - 6}" y="${y0 + 64 + i * 34 + 15}" text-anchor="end" font-size="11">${f} · ${t}</text>`); });
+  o.push(`<path d="M${X('2026-11-24')} ${y0 + 56}v${H - y0 - 86}" stroke="#555" stroke-width="1" stroke-dasharray="2 3"/><text x="${X('2026-11-24') - 4}" y="${H - 14}" text-anchor="end" font-size="11">24 nov · repositorio</text>`);
+  o.push(`<circle cx="${X('2026-12-01')}" cy="${y0 + 64 + 2 * 34 + 11}" r="4" fill="#fff" stroke="#000"/>`);
+  o.push(`<path d="M${X('2026-12-21')} ${y0 - 12}v${H - y0 - 20}" stroke="#b42318" stroke-width="1.5" stroke-dasharray="5 3"/><text x="${X('2026-12-21') - 4}" y="${H - 14}" text-anchor="end" font-size="11" fill="#b42318">21 dic · entrega</text>`);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" font-family="Arial, Helvetica, sans-serif">${o.join('')}</svg>`;
 };
 

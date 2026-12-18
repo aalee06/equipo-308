@@ -50,7 +50,7 @@ El profesorado puede convocar una defensa oral (individual o grupal) para verifi
 | ¿Cómo se traza un requisito hasta el código? | Matrices RF↔CU, HU↔CU y CU↔clases (MT cap. 7) y tabla CU → servicio → endpoint → pantalla → prueba. El generador falla si falta un vínculo. |
 | ¿Qué desviaciones hay entre diseño e implementación? | MT 7.6: operaciones en la fachada, atributos añadidos (`clienteId`…), tablas auxiliares, clase `Franja`, pasos 3–4 del diagrama 6.1 unificados. |
 | ¿Qué papel ha tenido la IA y cómo la auditasteis? | Declaración en MT cap. 10: asistente en análisis, diseño, código, pruebas y documentación. Evidencias de auditoría A-01…A-07: inconsistencias de dominio, referencias RF erróneas, errores funcionales cazados por pruebas, credencial expuesta en el chat (rotarla). |
-| ¿Cómo gestionasteis el proyecto con Scrum? | Product backlog de 26 HU en YouTrack, 2 sprints, reparto 14/12 entre los dos integrantes con tarjetas en YouTrack (el tercer integrante debe poder explicar su aportación). Limitación reconocida: sin estimaciones ni histórico para velocidad/burndown (MT 3.5). |
+| ¿Cómo gestionasteis el proyecto con Scrum? | Product backlog de 26 HU en YouTrack, calendario oficial de 5 sprints semanales (16 nov–20 dic; historias en el 1, implementación en el 3 y 5, sprints 2 y 4 sin tarjetas), reparto 14/12 entre los dos integrantes con tarjetas en YouTrack (el tercer integrante debe poder explicar su aportación). Limitación reconocida: sin estimaciones ni histórico para velocidad/burndown (MT 3.5). |
 
 ## Consejos
 
