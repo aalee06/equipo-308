@@ -9,7 +9,7 @@ import { HU } from './datos/hu.mjs';
 const aqui = path.dirname(fileURLToPath(import.meta.url));
 const salida = path.join(aqui, 'img/diagramas');
 mkdirSync(salida, { recursive: true });
-const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+import { CHROME, TEMP } from './chrome.mjs';
 
 // ------------------------------------------------------------------------------------------------
 // Diagrama de clases (Mermaid) generado desde los datos de la especificación
@@ -549,7 +549,7 @@ const SVG = {
 for (const [n, s] of Object.entries(SVG)) writeFileSync(path.join(salida, `${n}.svg`), s);
 
 // ------------------------------------------------------------------------------------------------
-const navegador = await puppeteer.launch({ executablePath: CHROME, headless: true, userDataDir: path.join(process.env.TEMP, 'sgcict-mermaid-' + Date.now()), args: ['--no-sandbox', '--disable-gpu'] });
+const navegador = await puppeteer.launch({ executablePath: CHROME, headless: true, userDataDir: path.join(TEMP, 'sgcict-mermaid-' + Date.now()), args: ['--no-sandbox', '--disable-gpu'] });
 const pagina = await navegador.newPage();
 await pagina.setContent('<html><body></body></html>');
 await pagina.addScriptTag({ path: path.join(aqui, 'node_modules/mermaid/dist/mermaid.min.js') });

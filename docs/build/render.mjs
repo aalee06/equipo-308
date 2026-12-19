@@ -11,11 +11,11 @@ const tmp = path.join(aqui, 'tmp');
 const salidaDir = path.resolve(aqui, '../../entrega');
 mkdirSync(tmp, { recursive: true });
 mkdirSync(salidaDir, { recursive: true });
-const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+import { CHROME, TEMP, PYTHON } from './chrome.mjs';
 
 const sinTags = (s) => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"');
 
-const python = (...args) => execFileSync('python', [path.join(aqui, 'paginas.py'), ...args], { encoding: 'utf8' });
+const python = (...args) => execFileSync(PYTHON, [path.join(aqui, 'paginas.py'), ...args], { encoding: 'utf8' });
 
 export const compilar = async ({ id, titulo, autor, pie, css, cuerpo, portada, inicio = 1, fuentePie = "'Times New Roman',serif", tituloIndice = 'Índice de contenidos' }) => {
   // Pasada 1: numeración de secciones, figuras y tablas
@@ -35,7 +35,7 @@ export const compilar = async ({ id, titulo, autor, pie, css, cuerpo, portada, i
     return { doc, pagina };
   };
 
-  const navegador = await puppeteer.launch({ executablePath: CHROME, headless: true, userDataDir: path.join(process.env.TEMP, `sgcict-pdf-${id}-${Date.now()}`), args: ['--no-sandbox', '--disable-gpu', '--allow-file-access-from-files'] });
+  const navegador = await puppeteer.launch({ executablePath: CHROME, headless: true, userDataDir: path.join(TEMP, `sgcict-pdf-${id}-${Date.now()}`), args: ['--no-sandbox', '--disable-gpu', '--allow-file-access-from-files'] });
   const imprimir = async (html, archivoHtml, archivoPdf, opciones) => {
     writeFileSync(archivoHtml, html);
     const p = await navegador.newPage();

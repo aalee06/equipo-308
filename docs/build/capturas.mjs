@@ -12,7 +12,7 @@ mkdirSync(salida, { recursive: true });
 
 const PUERTO = 3100;
 const BASE = `http://localhost:${PUERTO}`;
-const EDGE = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+import { CHROME as EDGE, TEMP } from './chrome.mjs';
 
 const servidor = spawn('node', ['backend/src/server.js'], {
   cwd: raiz,
@@ -24,7 +24,7 @@ await new Promise((res) => servidor.stdout.on('data', (d) => String(d).includes(
 const navegador = await puppeteer.launch({
   executablePath: EDGE,
   headless: true,
-  userDataDir: path.join(process.env.TEMP ?? aqui, 'sgcict-chrome-' + Date.now()),
+  userDataDir: path.join(TEMP, 'sgcict-chrome-' + Date.now()),
   args: ['--no-sandbox', '--lang=es-ES', '--disable-gpu'],
 }).catch((e) => {
   servidor.kill();
