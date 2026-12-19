@@ -392,7 +392,7 @@ const cuerpo = (d) => {
 
   A.push(d.h2('u-anx-soporte', 'Soporte, vídeo y enlaces'));
   A.push(d.tabla('u-tab-soporte', 'Recursos de ayuda.', ['Recurso', 'Dónde'], [
-    ['Soporte del CICT', pend('correo o teléfono de soporte del CICT')],
+    ['Soporte del CICT', E.soporte || pend('correo o teléfono de soporte del CICT')],
     ['Vídeo tutorial (3–6 minutos)', E.video ? `<a href="${E.video}">${E.video}</a>` : pend('URL del vídeo tutorial')],
     ['Repositorio del proyecto', E.github ? `<a href="${E.github}">${E.github}</a>` : pend('URL del repositorio GitHub')],
     ['Manual Técnico', 'Documento «Manual_Tecnico.pdf» de esta misma entrega.'],

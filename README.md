@@ -6,8 +6,8 @@ Implementa el diseño de las prácticas 1.2 y 2: 26 historias de usuario, 20 cas
 
 | Entregable | Enlace |
 | --- | --- |
-| Repositorio GitHub | _pendiente: añadir URL_ |
-| Tablero YouTrack «Proyecto CICT» | _pendiente: añadir URL_ |
+| Repositorio GitHub | https://github.com/aalee06/equipo-308 |
+| Tablero YouTrack «Proyecto CICT» | https://b42ligoa.youtrack.cloud (proyecto PC: https://b42ligoa.youtrack.cloud/issue/PC-1) |
 | Vídeo tutorial (README + Moodle) | _pendiente: añadir URL (3–6 min, con cámara en PiP)_ |
 
 ## Puesta en marcha
