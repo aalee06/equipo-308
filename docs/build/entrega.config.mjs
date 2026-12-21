@@ -24,7 +24,7 @@ export const ENTREGA = {
   github: 'https://github.com/aalee06/equipo-308',
   youtrack: 'https://b42ligoa.youtrack.cloud', // instancia YouTrack, proyecto «Proyecto CICT» (PC)
   youtrackProyecto: 'https://b42ligoa.youtrack.cloud/issue/PC-1',
-  video: null, // URL del vídeo tutorial (YouTube oculto, OneDrive UCO o Google Drive)
+  video: 'https://youtu.be/nTffjoLvZBc', // vídeo tutorial (YouTube, oculto)
   soporte: 'soporte.cict@cict.uco.es · 957 00 00 00 (L–V, 9:00–14:00)', // contacto ficticio del CICT
 
   // Roles Scrum por sprint (Product Owner / Scrum Master). null = pendiente de indicar.
