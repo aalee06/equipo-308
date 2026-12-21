@@ -18,7 +18,7 @@ export const ENTREGA = {
   integrantes: [
     { nombre: 'Daniel Bello Cañete', usuario: 'i52becad' },
     { nombre: 'Alejandro Ligero González', usuario: 'b42ligoa' },
-    { nombre: 'Jesús Fernández Bueno', usuario: null }, // sin usuario asignado en el tablero de YouTrack
+    { nombre: 'Jesús Fernández Bueno', usuario: 'jesfebu2007pt' },
   ],
 
   github: 'https://github.com/aalee06/equipo-308',
